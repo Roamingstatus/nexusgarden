@@ -483,26 +483,26 @@ h1 {
   }
 }
 
-/* ─── Vibrant NexusGarden colour palette ─── */
+/* ─── NexusGarden coordinated palette ─── */
 :root {
-  --bg: #fff8df;
-  --surface: #fffdf2;
-  --surface-soft: #fff1b8;
-  --text: #235238;
-  --muted: #8b3f36;
-  --line: rgba(35, 82, 56, 0.18);
-  --green: #2f8f45;
-  --green-dark: #1f6f37;
-  --yellow: #ffc93c;
-  --red: #df4b3f;
-  --shadow: 0 18px 46px rgba(89, 58, 14, 0.12);
+  --bg: #f7f5e6;
+  --surface: #fffef5;
+  --surface-soft: #edebd0;
+  --text: #1c3d28;
+  --muted: #5a6b50;
+  --line: rgba(28, 61, 40, 0.14);
+  --green: #2d8c42;
+  --green-dark: #1a5c2e;
+  --yellow: #e8a820;
+  --red: #c0452f;
+  --shadow: 0 18px 46px rgba(28, 61, 40, 0.1);
 }
 
 body {
   background:
-    radial-gradient(circle at 12% 8%, rgba(255, 201, 60, 0.52), transparent 24rem),
-    radial-gradient(circle at 88% 18%, rgba(223, 75, 63, 0.18), transparent 22rem),
-    linear-gradient(180deg, #fff8df 0%, #f4ffdf 58%, #fff8df 100%);
+    radial-gradient(circle at 10% 6%, rgba(232, 168, 32, 0.38), transparent 22rem),
+    radial-gradient(circle at 86% 16%, rgba(192, 69, 47, 0.12), transparent 20rem),
+    linear-gradient(180deg, #f7f5e6 0%, #eef5e4 60%, #f7f5e6 100%);
   color: var(--text);
 }
 
@@ -525,12 +525,12 @@ body {
 }
 
 .site-nav {
-  color: #8b3f36;
+  color: var(--muted);
 }
 
 .site-nav a:hover,
 .footer-links a:hover {
-  color: var(--red);
+  color: var(--green-dark);
 }
 
 .hero {
@@ -659,7 +659,7 @@ h3 {
 }
 
 .value-card:nth-child(even) {
-  color: #a13a32;
+  color: var(--green-dark);
 }
 
 .value-card:hover {
@@ -760,8 +760,8 @@ h3 {
   top: 0;
   z-index: 20;
   padding: 14px 0;
-  background: rgba(255, 248, 223, 0.88);
-  border-bottom: 1px solid rgba(47, 143, 69, 0.12);
+  background: rgba(247, 245, 230, 0.88);
+  border-bottom: 1px solid rgba(28, 61, 40, 0.12);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   transition: box-shadow 0.3s ease, background 0.3s ease;
