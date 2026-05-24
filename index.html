@@ -24,10 +24,10 @@
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
+        <div class="hero-copy reveal visible">
           <h1 id="hero-title">Practical software for modern professionals.</h1>
         </div>
-        <figure class="hero-banner">
+        <figure class="hero-banner reveal-fade reveal visible">
           <img
             src="images/ChatGPT Image May 23, 2026, 04_07_03 PM.png"
             alt="NexusGarden garden-inspired banner with leaves, flowers, and a rainbow"
@@ -36,12 +36,12 @@
       </section>
 
       <section class="section" id="products" aria-labelledby="products-title">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <p class="section-kicker">Studio hub</p>
           <h2 id="products-title">Products</h2>
         </div>
-        <div class="product-grid product-grid-single">
-          <article class="product-card product-card-featured">
+        <div class="product-grid product-grid-single stagger-children">
+          <article class="product-card product-card-featured reveal">
             <div>
               <p class="card-label">Credential management</p>
               <h3>Credanta</h3>
@@ -51,7 +51,7 @@
           </article>
         </div>
 
-        <div class="coming-soon-panel" aria-labelledby="coming-soon-title">
+        <div class="coming-soon-panel reveal" aria-labelledby="coming-soon-title">
           <div>
             <p class="section-kicker">Next in the garden</p>
             <h3 id="coming-soon-title">Other products coming soon</h3>
@@ -61,7 +61,7 @@
       </section>
 
       <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-title">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <p class="section-kicker">How we build</p>
           <h2 id="philosophy-title">Our Philosophy</h2>
           <p>
@@ -69,12 +69,12 @@
             unnecessary complexity.
           </p>
         </div>
-        <div class="value-grid" aria-label="NexusGarden values">
-          <div class="value-card">Simplicity</div>
-          <div class="value-card">Utility</div>
-          <div class="value-card">Minimalism</div>
-          <div class="value-card">Practical AI</div>
-          <div class="value-card">Workflow Automation</div>
+        <div class="value-grid stagger-children" aria-label="NexusGarden values">
+          <div class="value-card reveal">Simplicity</div>
+          <div class="value-card reveal">Utility</div>
+          <div class="value-card reveal">Minimalism</div>
+          <div class="value-card reveal">Practical AI</div>
+          <div class="value-card reveal">Workflow Automation</div>
         </div>
       </section>
     </main>
@@ -92,5 +92,26 @@
         <span>&copy; 2026 NexusGarden</span>
       </div>
     </footer>
+
+    <script>
+      // Sticky header shadow on scroll
+      const header = document.querySelector('.site-header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 8);
+      }, { passive: true });
+
+      // Scroll-reveal via IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(el => io.observe(el));
+    </script>
   </body>
 </html>
