@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nexusgarden.replit.app/sitemap.xml
+Sitemap: https://nexusgarden.live/sitemap.xml
