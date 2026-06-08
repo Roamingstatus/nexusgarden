@@ -1,0 +1,215 @@
+Update the existing NexusGarden PWA site.
+
+Goal:
+Set up Cloudflare Turnstile protection and run pre-deployment quality checks before publishing.
+
+Do NOT rebuild the site.
+Do NOT change the current design unless needed for form/security behavior.
+Do NOT add unnecessary backend complexity.
+
+────────────────────────
+PART 1 — CLOUDFLARE TURNSTILE
+────────────────────────
+
+Add Cloudflare Turnstile to all public forms on the NexusGarden PWA.
+
+Protect:
+- waitlist form
+- contact form
+- feedback form
+- beta signup form
+- newsletter form
+
+If a form does not exist, do not create it unless already planned.
+
+Environment variables:
+
+CLOUDFLARE_TURNSTILE_SITE_KEY
+CLOUDFLARE_TURNSTILE_SECRET_KEY
+
+Frontend:
+- render Turnstile widget inside protected forms
+- use site key from environment/config
+- submit Turnstile token with form request
+- show clean error:
+  “Please verify you are human and try again.”
+
+Backend:
+- verify token using Cloudflare’s Turnstile verification endpoint
+- never trust frontend verification alone
+- reject failed verification
+- fail closed if secret key is missing in production
+- fail gracefully in development with clear logs
+
+Do NOT expose:
+- Turnstile secret key
+- private environment variables
+
+Add a reusable helper/component:
+TurnstileWidget
+
+Add reusable backend helper:
+verify_turnstile_token(token, remote_ip=None)
+
+────────────────────────
+PART 2 — FORM SPAM PROTECTION
+────────────────────────
+
+Add lightweight rate limiting to protected form routes.
+
+Suggested limits:
+- waitlist: 5 submissions per IP per hour
+- contact: 3 submissions per IP per hour
+- feedback: 5 submissions per IP per hour
+
+If no backend exists:
+- add simple serverless/API route only if the current stack supports it
+- otherwise document manual setup in DEPLOYMENT_CHECKLIST.md
+
+────────────────────────
+PART 3 — PRE-DEPLOY TESTS
+────────────────────────
+
+Before upload/deployment, run checks for:
+
+1. Debug / build errors
+- app builds successfully
+- no fatal console errors
+- no broken imports
+- no missing environment variable crashes
+
+2. Speed / performance
+- run production build
+- check bundle size if available
+- check Lighthouse if available
+- verify images are optimized
+- verify lazy loading where appropriate
+
+3. Security flaw checks
+- no secrets in frontend code
+- no exposed API keys
+- no public admin routes
+- forms require Turnstile
+- no unsafe dangerouslySetInnerHTML unless sanitized
+- no debug logs exposing private data
+- no stack traces shown to users
+
+4. PWA checks
+- manifest exists
+- service worker works if already implemented
+- installability works
+- icons load
+- offline fallback does not break the site
+- theme color is configured
+
+5. SEO / social sharing
+- title exists
+- description exists
+- Open Graph tags exist
+- favicon exists
+- robots.txt exists if appropriate
+- sitemap optional
+
+6. Accessibility
+- buttons have labels
+- forms have labels
+- keyboard navigation works
+- readable color contrast
+- focus states visible
+
+7. Mobile responsiveness
+- test 375px mobile
+- test 768px tablet
+- test 1440px desktop
+- no horizontal overflow
+- forms usable on mobile
+
+────────────────────────
+PART 4 — TEST REPORT
+────────────────────────
+
+Create or update:
+
+DEPLOYMENT_CHECKLIST.md
+
+Include:
+
+- Turnstile setup status
+- environment variables needed
+- build status
+- security checks
+- speed/performance notes
+- mobile responsiveness notes
+- PWA readiness
+- known issues
+- deployment steps
+
+Create:
+
+TEST_REPORT.md
+
+Include:
+- tests run
+- passed checks
+- failed checks
+- warnings
+- fixes made
+- remaining issues
+
+────────────────────────
+PART 5 — OPTIONAL ADMINLESS HEALTH CHECK
+────────────────────────
+
+Create a simple health route if backend exists:
+
+GET /health
+
+Return:
+{
+  "status": "ok",
+  "site": "NexusGarden",
+  "turnstile_configured": true/false,
+  "environment": "development/production"
+}
+
+Do not expose secrets.
+
+────────────────────────
+PART 6 — PACKAGE SCRIPTS
+────────────────────────
+
+Add or verify scripts:
+
+npm run build
+npm run lint
+npm run test
+npm run preview
+
+If using Python backend:
+pytest
+
+If Playwright exists:
+npx playwright test
+
+If tools are missing:
+do not overinstall.
+Add simple manual checklist instead.
+
+────────────────────────
+PART 7 — FINAL VERIFICATION
+────────────────────────
+
+After implementation:
+
+- run build
+- run lint if available
+- run tests if available
+- manually test forms
+- verify Turnstile appears
+- verify failed Turnstile blocks submission
+- verify valid Turnstile allows submission
+- verify mobile layout
+- verify no secret keys appear in frontend bundle
+
+Do not deploy automatically unless explicitly instructed.
+Stop after preparing the site and reporting results.

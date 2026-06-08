@@ -1,0 +1,17 @@
+{
+  "name": "NexusGarden",
+  "short_name": "NexusGarden",
+  "description": "Practical software for modern professionals.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5e6",
+  "theme_color": "#1a5c2e",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
